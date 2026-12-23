@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="3" stitchTiles="stitch"/></filter>
+    <pattern id="fabric" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <path stroke="#fff6da" opacity=".38" stroke-width="1.5" d="M1 0V14M4 0V14M0 11H14"/>
+    </pattern>
+    <path id="sleeve" d="M198 70L91 94L-10 280H124L155 206L134 281H245V146Z"/>
+  </defs>
+  <rect width="480" height="270" fill="#bed5c5"/>
+  <circle cx="236" cy="150" r="124" fill="#f7e3b2"/>
+  <path d="M-20 66Q85-27 53 87T137 113M356 100Q437-42 399 82T501 67" stroke="#38716b" fill="none" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <g transform="rotate(-7 240 146)" stroke="#143f3c" stroke-width="3.2" stroke-linejoin="round">
+    <path d="M218 21C216-11 263-9 260 17Q259 27 245 34Q238 37 240 59M95 101L240 50L391 101" stroke-width="6" fill="none"/>
+    <path d="M185 60Q240 41 295 60V171H185Z" fill="#143f3c"/>
+    <path d="M182 65Q240 107 298 65L238 223Z" fill="#fff5df"/>
+    <g fill="#277267"><use href="#sleeve"/><use href="#sleeve" transform="translate(480) scale(-1 1)"/></g>
+    <g fill="url(#fabric)"><use href="#sleeve"/><use href="#sleeve" transform="translate(480) scale(-1 1)"/></g>
+    <path d="M91 94L132 255L153 210ZM389 94L348 255L327 210Z" fill="#143f3c"/>
+    <path d="M197 54L139 101L180 117L146 129L242 235Z" fill="#409186"/>
+    <path d="M282 54L339 101L298 117L335 129L230 248L230 280H216Z" fill="#4a998c"/>
+    <path d="M200 84L219 187L162 133M277 98L234 226L320 132" fill="none" stroke="#ffefc0" stroke-dasharray="4 4" stroke-width="1.6"/>
+    <path d="M282 184L342 177L346 190L287 197Z" fill="#4a998c"/>
+    <circle cx="255" cy="249" r="10" fill="#f1ca7d"/>
+  </g>
+  <rect width="480" height="270" filter="url(#grain)" opacity=".34" style="mix-blend-mode:overlay"/>
+</svg>

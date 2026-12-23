@@ -1,371 +1,255 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="ru" id="top">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ангелина Халина — редактор и журналист</title>
-  <meta name="description" content="Редактор и журналист: новости, лонгриды, lifestyle, fashion и beauty. Редактура, фактчекинг, работа с повесткой. Москва.">
+  <meta name="description" content="Новости, интервью и статьи о моде и красоте. Опыт в «Главном столичном журнале», МИЦ «Известия», Latte Beauty и Designers from Russia. Москва.">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Ангелина Халина — редактор и журналист">
-  <meta property="og:description" content="Новости, лонгриды, fashion и beauty. Редактура, фактчекинг, работа с повесткой.">
+  <meta property="og:description" content="Избранные тексты, опыт работы и контакты. Москва.">
   <meta property="og:image" content="https://zela2520.github.io/angelina-resume/assets/photo.jpg">
-  <meta name="theme-color" content="#f7f6f4">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23201d1c'/><text x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' text-anchor='middle' fill='%23f7f6f4'>A</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#fffcfa">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23922441'/><text x='16' y='23' font-family='Georgia,serif' font-size='22' text-anchor='middle' fill='white'>A</text></svg>">
   <link rel="stylesheet" href="styles.css">
   <script>
-    (function () {
-      var t = localStorage.getItem('theme');
-      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
-    })();
+    let theme;
+    try { theme = localStorage.getItem('theme'); } catch {}
+    document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
   </script>
 </head>
 <body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="m8 3 2 5-2.6 2.4a15 15 0 0 0 6.2 6.2L16 14l5 2v3c0 1-1 2-2 2C11 21 3 13 3 5q0-2 2-2Z"/></symbol>
+  </svg>
   <a class="skip" href="#main">К содержанию</a>
-
-  <header class="masthead">
-    <div class="wrap masthead__row">
-      <span class="masthead__meta">Выпуск № 1 · Москва · Декабрь 2026</span>
-      <a class="masthead__logo" href="#top">Халина</a>
-      <div class="masthead__actions">
-        <nav class="masthead__nav" aria-label="Разделы">
-          <a href="#beats">Рубрики</a>
-          <a href="#experience">Опыт</a>
-          <a class="only-mobile" href="#skills">Навыки</a>
-          <a href="#contacts">Контакты</a>
-        </nav>
-        <button class="icon-btn" id="theme" type="button" aria-label="Сменить тему">
-          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
-          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Ангелина Халина, в начало">АХ<span>✳</span></a>
+      <nav aria-label="Разделы резюме">
+        <a href="#works">Публикации</a>
+        <a href="#experience">Опыт</a>
+        <a href="#skills">Навыки</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="tools">
+        <a class="pdf" href="assets/Angelina-Khalina.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Скачать PDF</a>
+        <button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
         </button>
       </div>
     </div>
   </header>
-
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero wrap" id="top">
-      <div class="hero__text">
-        <p class="kicker">Редактор · Журналист</p>
-        <h1 class="hero__title">Ангелина <span>Халина</span></h1>
-        <p class="lede">
-          Веду текст от&nbsp;инфоповода до&nbsp;публикации: нахожу тему, проверяю факты, пишу и&nbsp;редактирую&nbsp;— от&nbsp;оперативной новости до&nbsp;лонгрида на&nbsp;7&nbsp;000+ знаков. Специализация&nbsp;— повестка, lifestyle, fashion и&nbsp;beauty.
-        </p>
-        <div class="cta">
-          <a class="btn btn--primary" href="https://docs.google.com/document/d/1IqcZlgSLUXR6TzvdYaV0CIViXqene1fYX1dECxyskoA/edit" target="_blank" rel="noopener">
-            Читать портфолио
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="#contacts">Связаться</a>
-        </div>
-        <!-- Только для PDF -->
-        <p class="print-contacts">
-          <a href="tel:+79251422628">+7 925 142-26-28</a>
-          <a href="mailto:allofkhal@gmail.com">allofkhal@gmail.com</a>
-          <a href="https://set.ki/account/EFjwYMC">set.ki/account/EFjwYMC</a>
-          <a href="https://psj.ru/">psj.ru</a>
-          <a href="https://docs.google.com/document/d/1IqcZlgSLUXR6TzvdYaV0CIViXqene1fYX1dECxyskoA/edit">Портфолио: открыть подборку текстов</a>
-        </p>
-        <p class="status"><span class="dot" aria-hidden="true"></span>Открыта к предложениям · офис, гибрид или удалённо</p>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="role">Редактор и журналист</p>
+        <h1 id="name">Ангелина <span>Халина<svg class="mark" viewBox="0 0 415 26" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M2 20Q128-3 316 5Q389 8 411 14Q419 17 408 17Q217-1 6 24Q-2 24 2 20ZM54 24Q182 8 282 13Q290 15 278 16Q180 14 57 26Z"/></svg></span></h1>
       </div>
-
-      <figure class="byline-card">
-        <img src="assets/photo.jpg" width="500" height="500" alt="Портрет Ангелины Халиной">
-        <figcaption>
-          <strong>Ангелина Халина</strong>
-          <span>Редактор, Москва</span>
-        </figcaption>
-      </figure>
+      <div class="portrait">
+        <img src="assets/photo.jpg" width="500" height="500" alt="Ангелина Халина">
+        <svg class="spark" viewBox="0 0 104 122" aria-hidden="true">
+          <path d="M57 4Q51 51 9 63Q52 55 56 113Q62 55 99 48Q57 54 57 4Z M15 8Q16 24 2 29Q19 27 21 43Q19 26 34 21Q18 24 15 8Z"/>
+        </svg>
+      </div>
+      <div class="pitch">
+        <p class="lead">Пишу новости, беру интервью и&nbsp;редактирую тексты о&nbsp;моде и&nbsp;красоте. В&nbsp;«Известиях» готовила лонгриды для&nbsp;«Дзена», в&nbsp;Latte&nbsp;Beauty вела экспертную рубрику.</p>
+        <div class="actions">
+          <a class="button" href="#works">Читать публикации <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          <a class="button secondary" href="#contacts">Связаться</a>
+        </div>
+        <p class="location">Москва <span>Офис, гибрид или удалённо</span></p>
+        <p class="print"><a href="tel:+79251422628">+7 925 142-26-28</a>　 <a href="mailto:allofkhal@gmail.com">allofkhal@gmail.com</a>　 <a href="https://set.ki/account/EFjwYMC">Профиль в Сетке</a></p>
+      </div>
     </section>
-
-    <!-- FACTS -->
-    <section class="facts" aria-label="Коротко в цифрах">
-      <dl class="wrap facts__grid">
-        <div><dt>2+ года</dt><dd>в&nbsp;медиа и&nbsp;digital-редакциях</dd></div>
-        <div><dt>4</dt><dd>команды: журнал, «Известия», beauty-бренд, fashion-медиа</dd></div>
-        <div><dt>7&nbsp;000+</dt><dd>знаков&nbsp;— объём лонгридов для&nbsp;«Дзена»</dd></div>
-        <div><dt>C1</dt><dd>английский: перевод и&nbsp;локализация</dd></div>
+    <section class="section" id="works">
+      <h2>Избранные тексты</h2>
+      <div class="stories">
+        <a href="https://www.5-tv.ru/news/5029612/pocemu-snatsa-kosmary-ikak-snimi-spravitsa/" target="_blank" rel="noopener">
+          <img src="assets/night.svg" width="480" height="270" alt="">
+          <span class="genre">Разбор <span>Пятый канал</span></span>
+          <h3>Почему снятся кошмары и&nbsp;как с&nbsp;ними справиться</h3>
+          <svg aria-hidden="true"><use href="#out"/></svg>
+        </a>
+        <a href="https://designersfromrussia.ru/dmitriy-skornyakov-my-nikogda-ne-dymali-shto-bydem-zanimatsya-protezirovaniem/" target="_blank" rel="noopener">
+          <img src="assets/voice.svg" width="480" height="270" alt="">
+          <span class="genre">Интервью <span>Designers from Russia</span></span>
+          <h3>Дмитрий Скорняков о&nbsp;производстве накладок на&nbsp;протезы</h3>
+          <svg aria-hidden="true"><use href="#out"/></svg>
+        </a>
+        <a href="https://designersfromrussia.ru/istoriya-samogo-populyarnogo-stilya-oversize/" target="_blank" rel="noopener">
+          <img src="assets/style.svg" width="480" height="270" alt="">
+          <span class="genre">Мода <span>Designers from Russia</span></span>
+          <h3>Как оверсайз вошёл в&nbsp;моду</h3>
+          <svg aria-hidden="true"><use href="#out"/></svg>
+        </a>
+      </div>
+      <section class="latte" aria-labelledby="latte-title">
+        <div class="latte-cover">
+          <img src="assets/latte.svg" width="330" height="210" alt="">
+          <h3 id="latte-title">Latte Beauty</h3>
+          <p>Интервью, статьи и ответы экспертов за&nbsp;2024 год.</p>
+          <a class="index-link" href="#latte" aria-haspopup="dialog">Все 39 публикаций <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="latte-list">
+          <a href="#latte-2" aria-haspopup="dialog">
+            <span class="genre">Интервью <span>Latte Beauty · архив</span></span>
+            <strong>Что берёт в рейс бортпроводница Виктория Семенова</strong>
+            <span class="dek">Как меняется уход за кожей в полёте и что помогает сохранить макияж до посадки.</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a href="#latte-16" aria-haspopup="dialog">
+            <span class="genre">История моды <span>Latte Beauty · архив</span></span>
+            <strong>Как красный цвет изменил историю красоты</strong>
+            <span class="dek">От румян римских императриц до красного образа Рианны на Супербоуле.</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a href="#latte-6" aria-haspopup="dialog">
+            <span class="genre">Вопрос эксперту <span>Latte Beauty · архив</span></span>
+            <strong>Как очистить кисти от макияжа</strong>
+            <span class="dek">Автор канала «Что в косметичке» объясняет, как мыть, сушить и хранить кисти.</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </section>
+      <div class="archives">Авторские страницы
+        <a href="https://www.5-tv.ru/authors/halina-angelina/" target="_blank" rel="noopener">Пятый канал <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://designersfromrussia.ru/author/khalina-angelina/" target="_blank" rel="noopener">Designers from Russia <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </section>
+    <section class="section" id="experience">
+      <div class="heading"><h2>Опыт работы</h2><p>2 года 2 месяца</p></div>
+      <article>
+        <p class="dates">Апрель 2025 — август 2026</p>
+        <div>
+          <h3>Главный столичный журнал</h3>
+          <p class="position">Редактор</p>
+          <ul>
+            <li>Искала темы, проверяла источники, писала и&nbsp;редактировала новости и&nbsp;аналитику для сайта и&nbsp;соцсетей.</li>
+            <li>Курировала практикантов. Ставила задачи, разбирала с&nbsp;ними тексты и&nbsp;объясняла правки.</li>
+          </ul>
+          <details>
+            <summary>Планирование и выпуск</summary>
+            <p>Вела план публикаций, предлагала темы и&nbsp;представляла идеи руководству. Готовила материалы с&nbsp;мероприятий, подбирала и&nbsp;обрабатывала фото и&nbsp;видео.</p>
+          </details>
+        </div>
+      </article>
+      <article>
+        <p class="dates">Июнь — август 2025</p>
+        <div>
+          <h3>МИЦ «Известия»</h3>
+          <p class="position">Редактор-райтер</p>
+          <ul>
+            <li>Писала новости по&nbsp;эксклюзивным комментариям, проверяла факты и&nbsp;готовила лонгриды от&nbsp;7&nbsp;000 знаков для&nbsp;«Дзена».</li>
+          </ul>
+          <a class="example" href="https://www.5-tv.ru/news/5029705/rossijskomu-posolstvu-otkazali-vdostupe-kzaderzannomu-basketbolistu-kasatkinu/" target="_blank" rel="noopener">Новость о&nbsp;задержании баскетболиста Касаткина на&nbsp;«Пятом канале» <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <details>
+            <summary>Работа с видео и партнёрские тексты</summary>
+            <p>Расшифровывала интервью и&nbsp;сюжеты, редактировала видео. Готовила партнёрские публикации и&nbsp;адаптировала их для&nbsp;разных площадок.</p>
+          </details>
+        </div>
+      </article>
+      <article>
+        <p class="dates">Июнь — октябрь 2024</p>
+        <div>
+          <h3>Latte Beauty <small>ООО «Бьюти Элементс Саплай Рус»</small></h3>
+          <p class="position">Бьюти-редактор</p>
+          <ul>
+            <li>Вела экспертную рубрику, писала о&nbsp;косметике и&nbsp;её составе. Брала интервью у&nbsp;дизайнеров и&nbsp;моделей, освещала Московскую неделю моды.</li>
+            <li>Переводила статьи с&nbsp;английского и&nbsp;адаптировала тексты для&nbsp;англоязычных читателей.</li>
+          </ul>
+          <details>
+            <summary>Соцсети и иллюстрации</summary>
+            <p>Готовила публикации для ВКонтакте, Одноклассников, Telegram и&nbsp;«Дзена». Подбирала и&nbsp;обрабатывала фотографии.</p>
+          </details>
+        </div>
+      </article>
+      <article>
+        <p class="dates">Январь — апрель 2023</p>
+        <div>
+          <h3>Designers from Russia</h3>
+          <p class="position">Фэшн-журналист</p>
+          <ul>
+            <li>Писала об&nbsp;истории моды, кино и&nbsp;выставках. Готовила обзоры коллекций, брала интервью и&nbsp;собирала комментарии экспертов.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="skills">
+      <h2>Навыки и образование</h2>
+      <dl>
+        <div><dt>Редактура</dt><dd>Фактчекинг, корректура, рерайт, работа с&nbsp;авторами и&nbsp;экспертами</dd></div>
+        <div><dt>Инструменты</dt><dd>Adobe Photoshop, Figma, MS Excel, CRM, ИИ-инструменты</dd></div>
+        <div><dt>Языки</dt><dd>Русский — родной, английский — C1</dd></div>
+        <div><dt>Образование</dt><dd>РАНХиГС при Президенте РФ, бакалавр журналистики, 2026<span>Институт государственной службы и управления</span></dd></div>
       </dl>
     </section>
-
-    <!-- BEATS -->
-    <section class="section wrap" id="beats">
-      <header class="section__head">
-        <p class="section__num">01</p>
-        <h2>Рубрики</h2>
-        <p class="section__dek">Где я&nbsp;сильнее всего</p>
-      </header>
-      <div class="beats">
-        <article class="beat">
-          <h3>Новости и&nbsp;повестка</h3>
-          <p>Оперативные новости, рерайт с&nbsp;сохранением фактов, материалы по&nbsp;итогам мероприятий, эксклюзивы и&nbsp;комментарии.</p>
-        </article>
-        <article class="beat">
-          <h3>Fashion, beauty, lifestyle</h3>
-          <p>Обзоры коллекций и&nbsp;продуктов, тренды, интервью с&nbsp;дизайнерами и&nbsp;экспертами, Московская неделя моды.</p>
-        </article>
-        <article class="beat">
-          <h3>Редактура и&nbsp;фактчекинг</h3>
-          <p>Структура, стиль, корректура, проверка источников и&nbsp;соответствие редакционным стандартам и&nbsp;tone of&nbsp;voice.</p>
-        </article>
-        <article class="beat">
-          <h3>Команда и&nbsp;идеи</h3>
-          <p>Наставничество практикантов, контентная политика, креативные концепции и&nbsp;презентации руководству.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section class="section wrap" id="experience">
-      <header class="section__head">
-        <p class="section__num">02</p>
-        <h2>Хроника</h2>
-        <p class="section__dek">Опыт работы&nbsp;— 2&nbsp;года 2&nbsp;месяца</p>
-      </header>
-
-      <ol class="timeline">
-        <li class="job">
-          <div class="job__when"><time>апр 2025</time> — <time>авг 2026</time><span>1 год 5 мес.</span></div>
-          <div class="job__body">
-            <h3>Главный столичный журнал</h3>
-            <p class="job__role">Редактор</p>
-            <ul class="job__highlights">
-              <li>Пишу и&nbsp;редактирую новости, аналитику и&nbsp;тематические материалы для&nbsp;сайта, соцсетей и&nbsp;digital-площадок.</li>
-              <li>Отвечаю за&nbsp;фактчекинг и&nbsp;контроль качества публикаций по&nbsp;редакционным стандартам.</li>
-              <li>Курирую практикантов: ставлю задачи, редактирую тексты, даю обратную связь.</li>
-              <li>Участвую в&nbsp;развитии контентной политики, предлагаю и&nbsp;защищаю креативные концепции перед руководством.</li>
-            </ul>
-            <details class="job__more">
-              <summary>Все задачи</summary>
-              <ul>
-                <li>Рерайт новостей с&nbsp;сохранением фактической точности и&nbsp;уникальности.</li>
-                <li>Поиск тем, работа с&nbsp;повесткой, сбор и&nbsp;проверка информации из&nbsp;открытых источников.</li>
-                <li>Разработка структуры материалов и&nbsp;редакционная подготовка текстов.</li>
-                <li>Посещение мероприятий и&nbsp;оперативные публикации по&nbsp;итогам.</li>
-                <li>Подбор и&nbsp;обработка фото- и&nbsp;видеоматериалов.</li>
-                <li>Планы публикаций, рабочие таблицы, внутренняя отчётность.</li>
-                <li>Мозговые штурмы, презентации идей, адаптация решений под формат медиапроектов.</li>
-              </ul>
-            </details>
-          </div>
-        </li>
-
-        <li class="job">
-          <div class="job__when"><time>июн 2025</time> — <time>авг 2025</time><span>3 мес.</span></div>
-          <div class="job__body">
-            <h3>МИЦ «Известия»</h3>
-            <p class="job__role">Редактор-райтер</p>
-            <ul class="job__highlights">
-              <li>Готовила новостные, информационные и&nbsp;аналитические материалы в&nbsp;темпе федерального медиа.</li>
-              <li>Писала лонгриды для&nbsp;«Дзена» объёмом от&nbsp;7&nbsp;000 знаков.</li>
-              <li>Работала с&nbsp;эксклюзивной информацией и&nbsp;комментариями, проверяла источники.</li>
-            </ul>
-            <details class="job__more">
-              <summary>Все задачи</summary>
-              <ul>
-                <li>Расшифровка интервью и&nbsp;видеосюжетов, подготовка текстов к&nbsp;публикации.</li>
-                <li>Обработка и&nbsp;редактура видеоматериалов.</li>
-                <li>Партнёрские и&nbsp;коммерческие публикации.</li>
-                <li>Адаптация контента под&nbsp;разные цифровые площадки.</li>
-              </ul>
-            </details>
-          </div>
-        </li>
-
-        <li class="job">
-          <div class="job__when"><time>июн 2024</time> — <time>окт 2024</time><span>5 мес.</span></div>
-          <div class="job__body">
-            <h3>Бьюти Элементс Саплай Рус</h3>
-            <p class="job__role">Бьюти-редактор</p>
-            <ul class="job__highlights">
-              <li>Развивала экспертную рубрику с&nbsp;привлечением представителей индустрии.</li>
-              <li>Брала интервью у&nbsp;экспертов, брендов, дизайнеров и&nbsp;моделей; освещала Московскую неделю моды.</li>
-              <li>Переводила и&nbsp;локализовала материалы с&nbsp;английского и&nbsp;на&nbsp;английский.</li>
-            </ul>
-            <details class="job__more">
-              <summary>Все задачи</summary>
-              <ul>
-                <li>Контент для&nbsp;ВКонтакте, Одноклассников, Telegram и&nbsp;«Дзена».</li>
-                <li>Обзоры косметики, материалы об&nbsp;ингредиентах и&nbsp;трендах.</li>
-                <li>Поиск инфоповодов и&nbsp;исследование тем.</li>
-                <li>Подбор и&nbsp;подготовка фотоконтента.</li>
-              </ul>
-            </details>
-          </div>
-        </li>
-
-        <li class="job">
-          <div class="job__when"><time>янв 2023</time> — <time>апр 2023</time><span>4 мес.</span></div>
-          <div class="job__body">
-            <h3>Designers from Russia</h3>
-            <p class="job__role">Фэшн-журналист</p>
-            <ul class="job__highlights">
-              <li>Авторские и&nbsp;аналитические статьи о&nbsp;моде, истории и&nbsp;культуре, обзоры коллекций.</li>
-              <li>Интервью с&nbsp;представителями fashion-индустрии и&nbsp;лидерами мнений.</li>
-              <li>Материалы о&nbsp;кино, выставках и&nbsp;городских событиях.</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="section section--tint" aria-labelledby="process-title">
-      <div class="wrap">
-        <header class="section__head">
-          <p class="section__num">03</p>
-          <h2 id="process-title">Как я работаю</h2>
-          <p class="section__dek">Весь редакционный цикл&nbsp;— в&nbsp;одних руках</p>
-        </header>
-        <ol class="process">
-          <li><span>Тема</span>Ищу инфоповод и&nbsp;угол, который нужен аудитории</li>
-          <li><span>Сбор</span>Источники, эксперты, интервью, открытые данные</li>
-          <li><span>Текст</span>Структура и&nbsp;подача под&nbsp;формат и&nbsp;tone of&nbsp;voice</li>
-          <li><span>Проверка</span>Фактчекинг, редактура, корректура</li>
-          <li><span>Выпуск</span>Фото, видео, адаптация под&nbsp;площадки</li>
-        </ol>
-        <blockquote class="pullquote">
-          Внимательна к&nbsp;фактам, структуре, стилистике и&nbsp;деталям. Быстро осваиваю новые инструменты&nbsp;— включая&nbsp;AI.
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- SKILLS + EDUCATION -->
-    <section class="section wrap" id="skills">
-      <header class="section__head">
-        <p class="section__num">04</p>
-        <h2>Навыки и&nbsp;образование</h2>
-      </header>
-      <div class="columns">
-        <div class="skills">
-          <div class="skills__group">
-            <h3>Жанры и&nbsp;темы</h3>
-            <ul class="tags">
-              <li>Новости</li><li>Статьи и&nbsp;лонгриды</li><li>Интервью</li><li>Fashion</li><li>Beauty</li><li>Lifestyle</li><li>Мультимедийный контент</li>
-            </ul>
-          </div>
-          <div class="skills__group">
-            <h3>Редакция</h3>
-            <ul class="tags">
-              <li>Редактура</li><li>Корректура</li><li>Фактчекинг</li><li>Рерайт</li><li>Копирайтинг</li><li>Поиск и&nbsp;разработка тем</li>
-            </ul>
-          </div>
-          <div class="skills__group">
-            <h3>Инструменты</h3>
-            <ul class="tags">
-              <li>Adobe Photoshop</li><li>Figma</li><li>MS Excel</li><li>CRM</li><li>AI-инструменты</li><li>Быстрая печать</li>
-            </ul>
-          </div>
-          <div class="skills__group">
-            <h3>Языки</h3>
-            <ul class="langs">
-              <li><span>Русский</span><em>родной</em></li>
-              <li><span>Английский</span><em>C1, продвинутый</em></li>
-            </ul>
-          </div>
+    <section id="contacts" class="section">
+      <h2>Контакты</h2>
+      <p>Ищу работу на&nbsp;полный день в&nbsp;Москве или удалённо. Готова к&nbsp;редким командировкам.</p>
+      <div class="contacts">
+        <div><span>Лучше позвонить</span><a href="tel:+79251422628">+7 925 142-26-28</a></div>
+        <div><span>Email</span><a href="mailto:allofkhal@gmail.com">allofkhal@gmail.com</a>
+          <button type="button" class="copy" aria-label="Скопировать email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2"/></svg></button>
+          <span role="status"></span>
         </div>
-
-        <aside class="edu">
-          <p class="edu__year">2026</p>
-          <h3>РАНХиГС при Президенте РФ</h3>
-          <p>Институт государственной службы и&nbsp;управления</p>
-          <p class="edu__degree">Бакалавр журналистики</p>
-        </aside>
+        <div><span>Профиль</span><a href="https://set.ki/account/EFjwYMC" target="_blank" rel="noopener">Сетка <svg aria-hidden="true"><use href="#out"/></svg></a></div>
       </div>
-    </section>
-
-    <!-- PORTFOLIO CTA -->
-    <section class="portfolio" aria-labelledby="portfolio-title">
-      <div class="wrap portfolio__inner">
-        <p class="kicker kicker--inverted">Портфолио</p>
-        <h2 id="portfolio-title">Тексты скажут больше резюме</h2>
-        <p>Подборка публикаций: новости, интервью, лонгриды и&nbsp;материалы о&nbsp;моде.</p>
-        <div class="cta">
-          <a class="btn btn--light" href="https://docs.google.com/document/d/1IqcZlgSLUXR6TzvdYaV0CIViXqene1fYX1dECxyskoA/edit" target="_blank" rel="noopener">Открыть подборку
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a>
-          <a class="btn btn--outline-light" href="https://psj.ru/" target="_blank" rel="noopener">Публикации на psj.ru</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACTS -->
-    <section class="section wrap" id="contacts">
-      <header class="section__head">
-        <p class="section__num">05</p>
-        <h2>Контакты</h2>
-        <p class="section__dek">Москва · готова к&nbsp;редким командировкам</p>
-      </header>
-      <ul class="contacts">
-        <li>
-          <span class="contacts__label">Телефон · предпочтительно</span>
-          <a href="tel:+79251422628">+7 925 142-26-28</a>
-        </li>
-        <li>
-          <span class="contacts__label">Email</span>
-          <a href="mailto:allofkhal@gmail.com">allofkhal@gmail.com</a>
-          <button class="copy" type="button" data-copy="allofkhal@gmail.com" aria-label="Скопировать email">Копировать</button>
-        </li>
-        <li>
-          <span class="contacts__label">Сетка</span>
-          <a href="https://set.ki/account/EFjwYMC" target="_blank" rel="noopener">set.ki/account/EFjwYMC</a>
-        </li>
-      </ul>
     </section>
   </main>
-
-  <!-- Нижняя панель: только на телефоне, появляется после первого экрана -->
-  <div class="quickbar" id="quickbar" role="group" aria-label="Быстрые действия">
-    <a class="btn btn--primary" href="https://docs.google.com/document/d/1IqcZlgSLUXR6TzvdYaV0CIViXqene1fYX1dECxyskoA/edit" target="_blank" rel="noopener">Портфолио
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-    </a>
-    <a class="btn btn--ghost" href="tel:+79251422628">Позвонить</a>
+  <div class="quickbar" role="group" aria-label="Быстрые действия">
+    <a class="button" href="#works">Публикации</a>
+    <a class="button secondary" href="tel:+79251422628"><svg aria-hidden="true"><use href="#phone"/></svg>Позвонить</a>
   </div>
-
-  <footer class="footer">
-    <div class="wrap footer__row">
-      <span>© 2026 Ангелина Халина</span>
-      <button class="link-btn" type="button" onclick="window.print()">Скачать PDF</button>
-    </div>
-  </footer>
-
+  <footer class="wrap"><span>© Ангелина Халина, 2026</span><button type="button" onclick="window.print()">Распечатать</button></footer>
   <script>
-    // Цвет панели мобильного браузера — в тон теме
-    function paintBar() {
-      document.querySelector('meta[name="theme-color"]').content =
-        document.documentElement.classList.contains('dark') ? '#201d1c' : '#f7f6f4';
+    const root = document.documentElement;
+    const toggle = document.querySelector('#theme');
+    function updateTheme() {
+      toggle.setAttribute('aria-pressed', root.classList.contains('dark'));
+      document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--paper').trim();
     }
-    paintBar();
-    document.getElementById('theme').addEventListener('click', function () {
-      var dark = document.documentElement.classList.toggle('dark');
-      paintBar();
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
-    });
-    document.querySelectorAll('[data-copy]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        navigator.clipboard.writeText(b.dataset.copy).then(function () {
-          b.textContent = 'Скопировано';
-          setTimeout(function () { b.textContent = 'Копировать'; }, 1600);
-        });
-      });
-    });
-    // Нижняя панель видна, пока на экране нет таких же кнопок (первый экран, портфолио, контакты)
+    updateTheme();
+    toggle.onclick = () => {
+      const dark = root.classList.toggle('dark');
+      updateTheme();
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+    };
+    let timer;
+    document.querySelector('.copy').onclick = async function () {
+      const address = this.previousElementSibling;
+      const status = this.nextElementSibling;
+      try {
+        await navigator.clipboard.writeText(address.textContent);
+        status.textContent = 'Адрес скопирован';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+        status.textContent = 'Адрес выделен для копирования';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { status.textContent = ''; }, 2500);
+    };
     if ('IntersectionObserver' in window) {
-      var seen = new Set(), bar = document.getElementById('quickbar');
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { seen[e.isIntersecting ? 'add' : 'delete'](e.target); });
-        bar.classList.toggle('is-visible', !seen.size);
+      const visible = new Set();
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        document.querySelector('.quickbar').classList.toggle('visible', !visible.size);
       });
-      document.querySelectorAll('.hero, .portfolio, #contacts, .footer').forEach(function (el) { io.observe(el); });
+      document.querySelectorAll('.hero, #works, #contacts, footer').forEach(el => observer.observe(el));
     }
-    window.addEventListener('beforeprint', function () {
-      document.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; d.dataset.print = ''; });
-    });
-    window.addEventListener('afterprint', function () {
-      document.querySelectorAll('details[data-print]').forEach(function (d) { d.open = false; delete d.dataset.print; });
-    });
   </script>
+  <dialog class="reader" aria-label="Публикации Latte Beauty"></dialog>
+  <script src="assets/articles.js"></script>
+  <script src="assets/photos.js"></script>
+  <script src="assets/reader.js"></script>
 </body>
 </html>

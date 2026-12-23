@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" stitchTiles="stitch"/></filter>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#922441"/>
+    </pattern>
+    <path id="quote" d="M90 31C32 45 14 112 26 142C45 185 107 163 97 120Q89 90 61 95Q60 64 94 46Z"/>
+    <path id="slot" d="M-39-55H-8M8-55H39"/>
+  </defs>
+  <rect width="480" height="270" fill="#f3bcc4"/>
+  <circle cx="242" cy="139" r="112" fill="#d55c72"/>
+  <circle cx="246" cy="140" r="103" fill="url(#dots)"/>
+  <g fill="#fff2d6" transform="translate(11 22) scale(.79)"><use href="#quote"/><use href="#quote" x="86"/></g>
+  <g fill="#fff2d6" transform="translate(473 247) scale(-.79)"><use href="#quote"/><use href="#quote" x="86"/></g>
+  <g transform="translate(242 128) rotate(16)" stroke="#4d1832" stroke-linejoin="round">
+    <path d="M-12 75H12V176H-12Z" stroke-width="5" fill="#fff0d4"/>
+    <path d="M0 77V176" stroke-width="8"/>
+    <path d="M-69-15V21C-69 106 69 106 69 21V-15" stroke-width="19" fill="none"/>
+    <path d="M-69-15V21C-69 106 69 106 69 21V-15" stroke-width="7" stroke="#fdf0dc" fill="none"/>
+    <path d="M-54-42Q-54-85 0-85T54-42V12Q54 59 0 59T-54 12Z" fill="#fff1d7" stroke-width="5"/>
+    <path d="M8-81Q41-75 40-45V20Q40 51 0 55Q52 53 52 16V-42Q52-80 8-81" fill="#c28681" stroke="none"/>
+    <g stroke-width="8" stroke-linecap="round">
+      <use href="#slot"/><use href="#slot" y="15"/><use href="#slot" y="30"/><use href="#slot" y="45"/><use href="#slot" y="60"/><use href="#slot" y="75"/>
+      <path d="M-30 35H-8M8 35H30M-23-69H-8M8-69H23"/>
+    </g>
+    <g fill="#fff1d7" stroke-width="6"><circle cx="-68" r="13"/><circle cx="68" r="13"/></g>
+    <path d="M-73 0h10M63 0h10" stroke-width="4"/>
+  </g>
+  <rect width="480" height="270" filter="url(#grain)" opacity=".37" style="mix-blend-mode:overlay"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 210">
+  <defs>
+    <filter id="paper"><feTurbulence baseFrequency=".67" numOctaves="3" type="fractalNoise"/></filter>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#9d3443"/></pattern>
+    <path id="glint" d="M0 -19Q1 -2 14 0Q1 2 0 19Q-1 2 -14 0Q-1 -2 0 -19"/>
+  </defs>
+  <rect width="330" height="210" fill="#f3c7c1"/>
+  <circle cx="163" cy="110" r="94" fill="#ffead0"/>
+  <path d="M-20 177Q84 39 150 141T350 69V225H-20" fill="#d77d82"/>
+  <path d="M-20 197Q84 59 150 161T350 89V225H-20" fill="url(#dots)"/>
+  <g transform="translate(145 99) rotate(23)" stroke="#521b35" stroke-width="3">
+    <path d="M-18 25V-61C-18-91 18-61 18-37V25Z" fill="#bf2145"/>
+    <ellipse cx="0" cy="-52" rx="10" ry="25" transform="rotate(-39 0 -52)" fill="#f26565"/>
+    <path d="M-13-41V-6" stroke="#f99889" stroke-width="4"/>
+    <rect x="-24" y="-3" width="48" height="53" rx="4" fill="#efb055"/>
+    <path d="M-15 0V47M13 0V47" stroke="#fff1d2" stroke-width="6"/>
+    <rect x="-32" y="46" width="64" height="93" rx="4" fill="#591d37"/>
+    <rect x="-31" y="55" width="62" height="9" fill="#efb055"/>
+    <path d="M-19 74V123" stroke="#a34151" stroke-width="6"/>
+  </g>
+  <path d="M-7 39Q80 108 188 63T283 35" fill="none" stroke="#823146" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M290 28L309 21Q323 20 307 32L289 41L279 78L272 80L272 48L249 54L237 69L233 68L237 49L223 38L229 34L246 40L269 31L245 10L253 8Z" fill="#fffcf2" stroke="#521b35" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="#fffdf3"><use href="#glint" x="48" y="96"/><use href="#glint" x="221" y="120"/><use href="#glint" transform="translate(236 101)scale(.47)"/></g>
+  <rect width="330" height="210" filter="url(#paper)" opacity=".37" style="mix-blend-mode:overlay"/>
+</svg>
