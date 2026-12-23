@@ -234,11 +234,11 @@ window.lattePhotos = {
   "5": [
     {
       "at": 1,
-      "src": "assets/latte/05-tg87-1.jpg",
-      "width": 800,
-      "height": 800,
-      "caption": "Иллюстрация для портфолио · Фото Latte Beauty",
-      "alt": "Флаконы тонального крема Perfectoner и образцы текстуры"
+      "src": "assets/latte/05-cover.jpg",
+      "width": 564,
+      "height": 564,
+      "caption": "Обложка статьи в блоге Latte Beauty",
+      "alt": "Портрет модели с сияющей кожей и естественным макияжем"
     }
   ],
   "6": [
@@ -274,11 +274,11 @@ window.lattePhotos = {
   "9": [
     {
       "at": 1,
-      "src": "assets/latte/09-tg231-2.jpg",
-      "width": 579,
-      "height": 800,
-      "caption": "Иллюстрация для портфолио · Фото Latte Beauty",
-      "alt": "Образцы трёх оттенков тонального крема на белом фоне"
+      "src": "assets/latte/09-cover.jpg",
+      "width": 564,
+      "height": 564,
+      "caption": "Обложка статьи в блоге Latte Beauty",
+      "alt": "Модель в светлой рубашке прикрывает часть лица рукой"
     }
   ],
   "10": [
@@ -683,22 +683,22 @@ window.lattePhotos = {
   ],
   "38": [
     {
-      "at": 4,
-      "src": "assets/latte/38-tg98-1.jpg",
-      "width": 800,
-      "height": 800,
-      "caption": "Иллюстрация для портфолио · Фото Latte Beauty",
-      "alt": "Вечерний макияж с сияющими золотистыми тенями и тёмной подводкой"
+      "at": 1,
+      "src": "assets/latte/38-cover.jpg",
+      "width": 1190,
+      "height": 765,
+      "caption": "Обложка статьи в блоге Latte Beauty",
+      "alt": "Коллаж с блеском для губ и вечерним макияжем с золотистыми блёстками"
     }
   ],
   "39": [
     {
-      "at": 9,
-      "src": "assets/latte/39-tg166-1.jpg",
-      "width": 670,
-      "height": 800,
-      "caption": "Иллюстрация для портфолио · Фото Latte Beauty",
-      "alt": "Нюдовый макияж с тенями Muse и блеском-бальзамом Jealous"
+      "at": 1,
+      "src": "assets/latte/39-cover.jpg",
+      "width": 1190,
+      "height": 767,
+      "caption": "Обложка статьи в блоге Latte Beauty",
+      "alt": "Два образа для офиса на коллаже Latte Beauty. Слева модель в очках, справа — с длинными распущенными волосами"
     }
   ]
 };
