@@ -331,3 +331,110 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Правки после ревью */
 .pullquote::before { content: ''; display: block; width: 48px; height: 3px; margin: 0 auto 28px; background: var(--accent); }
 .job__body h3 + .job__role { margin-top: 8px; }
+
+/* ==========================================================
+   Телефон. Только screen: лист A4 при печати уже 720px,
+   и мобильная вёрстка иначе попала бы в PDF.
+   ========================================================== */
+.only-mobile, .quickbar { display: none; }
+
+@media screen and (max-width: 720px) {
+  html { scroll-padding-top: 60px; }
+  .only-mobile { display: inline-flex; }
+
+  /* Шапка: строка с логотипом уезжает, строка разделов (48px) остаётся */
+  .masthead { top: -56px; background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .masthead__row { grid-template-columns: 1fr auto; grid-template-rows: 56px 48px; height: auto; gap: 0 16px; }
+  .masthead__logo { justify-self: start; padding-block: 8px; }
+  .masthead__actions { display: contents; }
+  .icon-btn { width: 44px; height: 44px; margin-right: -4px; }
+  .masthead__nav { display: flex; grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: 0; margin-inline: -8px; }
+  .masthead__nav a { display: inline-flex; align-items: center; height: 48px; padding-inline: 8px; }
+
+  /* Первый экран: имя и фото рядом, кнопки видны без прокрутки */
+  .hero {
+    grid-template-columns: minmax(0, 1fr) clamp(84px, 27vw, 150px);
+    grid-template-areas: "kicker kicker" "name photo" "lede lede" "cta cta" "status status";
+    gap: 0 14px; align-items: center; padding-block: 28px 36px;
+  }
+  .hero__text { display: contents; }
+  .hero .kicker { grid-area: kicker; }
+  .hero__title { grid-area: name; margin-top: 0; font-size: clamp(36px, 12vw, 72px); }
+  .byline-card { grid-area: photo; order: 0; justify-self: end; max-width: none; margin-top: 20px; padding: 5px; border-radius: 10px; }
+  .lede { grid-area: lede; margin-top: 24px; font-size: 18px; line-height: 1.5; }
+  .hero .cta { grid-area: cta; display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 24px; }
+  .hero .cta .btn { justify-content: center; padding-inline: 18px; white-space: nowrap; }
+  .status { grid-area: status; margin: 20px 0 0 4px; }
+
+  /* Ритм секций */
+  .section { padding-block: 48px; }
+  .section__head { grid-template-columns: 32px 1fr; gap: 6px 8px; padding-bottom: 16px; margin-bottom: 24px; }
+  .section__head h2 { font-size: clamp(32px, 9.4vw, 44px); }
+  .facts__grid > div { padding-block: 18px; }
+  .facts dd { margin-top: 6px; }
+
+  .beats { gap: 0; }
+  .beat, .beat + .beat { padding: 18px 0; }
+  .beat:first-child { padding-top: 0; }
+  .beat:last-child { padding-bottom: 0; }
+  .beat + .beat { border-top: 1px solid var(--stroke); }
+  .beat h3 { margin-bottom: 6px; font-size: 22px; }
+  .beat h3::before { display: none; }
+
+  /* Опыт: два главных пункта, остальное открывает «Все задачи» */
+  .job { gap: 8px; padding-block: 28px; }
+  .job__highlights { margin-top: 14px; gap: 10px; }
+  .job__highlights li, .job__more li { padding-left: 22px; }
+  .job__more { margin-top: 8px; }
+  .job__more summary { min-height: 48px; margin-block: 0; }
+  .job__more ul { margin-top: 4px; }
+
+  /* Процесс: вертикальные шаги вместо пяти карточек */
+  .process { gap: 0; padding: 4px 18px; background: var(--bg-raised); border-radius: var(--radius); }
+  .process li { display: grid; grid-template-columns: 32px 1fr; align-items: baseline; padding: 14px 0; border-radius: 0; background: none; }
+  .process li + li { border-top: 1px solid var(--stroke); }
+  .process li::before { content: counter(step, decimal-leading-zero); grid-row: 1 / 3; font: 700 12px/1 var(--font-ui); color: var(--accent); letter-spacing: .08em; }
+  .process li span { margin-bottom: 2px; font-size: 20px; }
+  .process li span::before { content: none; }
+  .pullquote { margin-top: 36px; font-size: 24px; }
+
+  .skills { gap: 28px; }
+  .edu { padding: 24px; }
+
+  .portfolio__inner { padding-block: 56px; }
+  .portfolio .cta { display: grid; justify-content: stretch; width: 100%; margin-top: 28px; }
+  .portfolio .btn { justify-content: center; }
+
+  /* Контакты: нажимается вся карточка */
+  .contacts { gap: 10px; }
+  .contacts li { padding: 18px 20px; gap: 8px; }
+  .contacts a { font-size: 20px; }
+  .contacts a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+  .copy { position: absolute; z-index: 1; right: 8px; top: 50%; min-height: 48px; margin: 0; padding: 0 12px; transform: translateY(-50%); }
+  .footer__row { box-sizing: content-box; padding-bottom: env(safe-area-inset-bottom); }
+  .footer .link-btn { min-height: 48px; }
+
+  .quickbar {
+    position: fixed; inset: auto 0 0; z-index: 20;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+    background: var(--bg); border-top: 1px solid var(--stroke);
+    visibility: hidden; transform: translateY(100%);
+    transition: transform .3s var(--ease), visibility .3s;
+  }
+  .quickbar.is-visible { visibility: visible; transform: none; }
+  .quickbar .btn { justify-content: center; height: 48px; padding-inline: 12px; }
+
+  /* Узкие телефоны: длинный email не должен попадать под «Копировать» */
+  @media (max-width: 374px) {
+    .hero .cta .btn { padding-inline: 14px; font-size: 14px; }
+    .hero .cta svg { display: none; }
+    .contacts a { font-size: 18px; }
+    .copy { top: 0; min-height: 44px; transform: none; }
+  }
+}
+@supports selector(:has(*)) {
+  @media screen and (max-width: 720px) {
+    .job__highlights:has(+ .job__more:not([open])) li:nth-child(n+3) { display: none; }
+  }
+}

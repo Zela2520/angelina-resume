@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ангелина Халина — редактор и журналист</title>
   <meta name="description" content="Редактор и журналист: новости, лонгриды, lifestyle, fashion и beauty. Редактура, фактчекинг, работа с повесткой. Москва.">
   <meta property="og:type" content="profile">
@@ -33,6 +33,7 @@
         <nav class="masthead__nav" aria-label="Разделы">
           <a href="#beats">Рубрики</a>
           <a href="#experience">Опыт</a>
+          <a class="only-mobile" href="#skills">Навыки</a>
           <a href="#contacts">Контакты</a>
         </nav>
         <button class="icon-btn" id="theme" type="button" aria-label="Сменить тему">
@@ -307,6 +308,14 @@
     </section>
   </main>
 
+  <!-- Нижняя панель: только на телефоне, появляется после первого экрана -->
+  <div class="quickbar" id="quickbar" role="group" aria-label="Быстрые действия">
+    <a class="btn btn--primary" href="https://docs.google.com/document/d/1IqcZlgSLUXR6TzvdYaV0CIViXqene1fYX1dECxyskoA/edit" target="_blank" rel="noopener">Портфолио
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+    <a class="btn btn--ghost" href="tel:+79251422628">Позвонить</a>
+  </div>
+
   <footer class="footer">
     <div class="wrap footer__row">
       <span>© 2026 Ангелина Халина</span>
@@ -315,8 +324,15 @@
   </footer>
 
   <script>
+    // Цвет панели мобильного браузера — в тон теме
+    function paintBar() {
+      document.querySelector('meta[name="theme-color"]').content =
+        document.documentElement.classList.contains('dark') ? '#201d1c' : '#f7f6f4';
+    }
+    paintBar();
     document.getElementById('theme').addEventListener('click', function () {
       var dark = document.documentElement.classList.toggle('dark');
+      paintBar();
       localStorage.setItem('theme', dark ? 'dark' : 'light');
     });
     document.querySelectorAll('[data-copy]').forEach(function (b) {
@@ -327,6 +343,15 @@
         });
       });
     });
+    // Нижняя панель видна, пока на экране нет таких же кнопок (первый экран, портфолио, контакты)
+    if ('IntersectionObserver' in window) {
+      var seen = new Set(), bar = document.getElementById('quickbar');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { seen[e.isIntersecting ? 'add' : 'delete'](e.target); });
+        bar.classList.toggle('is-visible', !seen.size);
+      });
+      document.querySelectorAll('.hero, .portfolio, #contacts, .footer').forEach(function (el) { io.observe(el); });
+    }
     window.addEventListener('beforeprint', function () {
       document.querySelectorAll('details').forEach(function (d) { d.open = true; });
     });
