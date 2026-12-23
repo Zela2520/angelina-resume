@@ -60,6 +60,14 @@
           </a>
           <a class="btn btn--ghost" href="#contacts">Связаться</a>
         </div>
+        <!-- Только для PDF -->
+        <p class="print-contacts">
+          <a href="tel:+79251422628">+7 925 142-26-28</a>
+          <a href="mailto:allofkhal@gmail.com">allofkhal@gmail.com</a>
+          <a href="https://set.ki/account/EFjwYMC">set.ki/account/EFjwYMC</a>
+          <a href="https://psj.ru/">psj.ru</a>
+          <a href="https://docs.google.com/document/d/1IqcZlgSLUXR6TzvdYaV0CIViXqene1fYX1dECxyskoA/edit">Портфолио: открыть подборку текстов</a>
+        </p>
         <p class="status"><span class="dot" aria-hidden="true"></span>Открыта к предложениям · офис, гибрид или удалённо</p>
       </div>
 
@@ -353,7 +361,10 @@
       document.querySelectorAll('.hero, .portfolio, #contacts, .footer').forEach(function (el) { io.observe(el); });
     }
     window.addEventListener('beforeprint', function () {
-      document.querySelectorAll('details').forEach(function (d) { d.open = true; });
+      document.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; d.dataset.print = ''; });
+    });
+    window.addEventListener('afterprint', function () {
+      document.querySelectorAll('details[data-print]').forEach(function (d) { d.open = false; delete d.dataset.print; });
     });
   </script>
 </body>
